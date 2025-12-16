@@ -6,4 +6,4 @@ i=start
 for i in range(end+1):
     Sum +=i
 
-print(f"The Sum of Numbers from {start} to {end} is {Sum}")
+print(f"The Sum of Numbers fromr {start} to {end} is {Sum}")
