@@ -1,0 +1,4 @@
+This is simple text file
+This is tutorial for Python file handling
+We will read this content line by line
+This is last line number 4 in fileThis is my line 1 for fileAnother txt line to be wriitten to file Line1Lin2Line23Line2Line45Lintyt89Linty67jhgjgLine1Lin3ljkljkjhjkh
