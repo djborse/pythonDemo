@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+{% block css_files %}
+<link rel="stylesheet" href="{% static 'blogs/mystyle.css' %}">
+{% endblock %}
+
+{% block page_title %}
+    {{post.title}}
+{% endblock %}
+
+{% block body_content %}
+<section>
+    <h2>{{post.title}}</h2>
+    <article>
+        <img src="{% static 'blogs/images/'|add:post.image %}" alt="{{post.title}}">
+        <address> Dig test By <a href="mailto:{{post.author.email_addr}}">{{post.author}}</a></address>
+        <div>
+            {% for tag in post_tags %}
+                <span> {{tag}}</span>
+            {% endfor %}
+        </div>
+        <div>
+            Posted on <time> {{post.date|date:"d M Y"}}</time>
+        </div>
+    </article>
+</section>
+<main>
+    <p>{{post.content}}</p>
+</main>
+<section>
+    <ul>
+        {%  for comment in all_comments %}
+        <li>
+            <p>
+            <h3>
+                {{comment.comment}}
+            </h3>
+            </p>
+                Comment by {{comment.user_name}}
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+<section>
+    <h2>Comments:</h2>
+    <form action="{% url 'blog-post' post.slug %}" method="post">
+        {% csrf_token %}
+        {{ comment_form }}
+    <button>Save</button>
+    </form>
+</section>
+{% endblock %}

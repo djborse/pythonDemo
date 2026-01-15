@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css_files %}
+    <link rel="stylesheet" href="{% static 'blogs/mystyle.css' %}">
+{% endblock %}
+{% block page_title %}
+    My All Post Title
+{% endblock %}
+
+
+{% block body_content %}
+     <!-- {% include "blogs/includes/header.html" %}
+   The content of header.html ie header tag , moved to base.html , so commented it -->
+    <section>
+        <h2> All my posts...</h2>
+        <ul>
+            {% for blog in blogs %}
+               <!-- Option 1 to add hyper link
+               <li><a href="/allposts/{{blog}}">{{ blog|capfirst }}</a></li> -->
+                <!-- Option 2 Use URL filter -->
+                <li>
+                    <article>
+                        <a href="{% url 'blog-post' blog=blog.slug %}">{{ blog.title }}</a>
+                        <img src="{% static 'blogs/images/'|add:blog.image %}" alt="{{blog.title}}" />
+                        <div>
+                            <p>{{ blog.content}}</p>
+                        </div>
+                    </article>
+                </li>
+            {% endfor %}
+        </ul>
+
+    </section>
+{% endblock %}

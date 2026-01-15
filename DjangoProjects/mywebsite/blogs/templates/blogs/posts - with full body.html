@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{blog_heading}} Title of my post</title>
+</head>
+<body>
+<h1>{{blog_heading |title}} blog post</h1>
+<!--if tag for conditional formating  -->
+{% if blog_text %}
+    <h2> {{blog_text}}</h2>
+{% else %}
+    <h2>This blog is in progress</h2>
+{% endif %}
+</body>
+</html>

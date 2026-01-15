@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css_files %}
+    <link rel="stylesheet" href="{% static 'blogs/mystyle.css' %}">
+{% endblock %}
+
+{% block page_title %}
+    Our blog post home page
+{% endblock %}
+
+{% block body_content %}
+ <!-- {% include "blogs/includes/header.html" %}
+   The content of header.html ie header tag , moved to base.html , so commented it -->
+    <section>
+        <header>
+            <h1>Welcome to my Personal Blog Post</h1>
+            <h2>I write about Python and related stuff</h2>
+            <img src="{% static 'blogs/images/Panda1.jpg' %}" alt="Author" />
+        </header>
+    </section>
+
+<section>
+    <h2>Featured Posts</h2>
+    <ul>
+        {% for blog in l_blogs%}
+        <!--  We can move common tags in include template file and add include of another html template   like below -->
+            {% include 'blogs/includes/post.html' %}
+        {% endfor %}
+
+    </ul>
+</section>
+
+<section>
+    <h2>About the Author</h2>
+    <p>The Author has 10+ years of experience in software and application development.
+    He also makes content on Python & Django.
+    </p>
+    <p>Contact the author on contact@example.com</p>
+</section>
+
+{% endblock %}
